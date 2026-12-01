@@ -1,0 +1,14 @@
+services:
+  chaos-cafe:
+    build: .
+    image: chaos-cafe:local
+    container_name: chaos-cafe
+    ports:
+      - "8080:5000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

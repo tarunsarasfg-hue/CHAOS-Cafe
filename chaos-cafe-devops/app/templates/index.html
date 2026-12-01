@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <title>Chaos Café — Step Into the Unexpected</title>
+  <meta name="description" content="Explore Chaos Café in an immersive 3D walkthrough and check the live coffee machine status.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <canvas id="cafe-world" aria-label="Interactive 3D walkthrough through Chaos Café"></canvas>
+  <div class="world-shade"></div>
+  <header class="site-header">
+    <a class="brand" href="#home">CHAOS<span>CAFÉ</span><i>®</i></a>
+    <nav id="nav">
+      <a href="#walkthrough">THE SPACE</a>
+      <a href="#status">MACHINE STATUS</a>
+      <a href="#menu">MENU</a>
+    </nav>
+    <a class="header-cta" href="#status">CHECK THE BREW <b>↗</b></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <aside class="floating-menu" id="floatingMenu">
+    <button class="floating-menu-trigger" id="floatingMenuToggle" aria-expanded="false" aria-controls="floatingMenuPanel">
+      <span class="menu-trigger-icon">☰</span><span>CAFÉ MENU</span><span class="menu-trigger-plus">＋</span>
+    </button>
+    <div class="floating-menu-panel" id="floatingMenuPanel" hidden>
+      <div class="floating-menu-heading"><span>THE HOUSE MENU</span><button id="floatingMenuClose" aria-label="Close menu">×</button></div>
+      <p class="floating-menu-note">A few things made with care.</p>
+      <a href="#menu"><span>Brown Sugar Latte</span><b>₹220</b></a>
+      <a href="#menu"><span>House Espresso</span><b>₹160</b></a>
+      <a href="#menu"><span>Butter Croissant</span><b>₹180</b></a>
+      <a class="floating-menu-all" href="#menu">VIEW FULL MENU ↗</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="scene-section hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> A NEIGHBOURHOOD CAFÉ WITH A TWIST</p>
+        <h1>Step into<br>the <em>unexpected.</em></h1>
+        <p>Good coffee. A space worth staying in. And an espresso machine with a mind of its own.</p>
+        <a class="scroll-cue" href="#walkthrough"><span>↓</span> ENTER THE CAFÉ <small>SCROLL TO WALK THROUGH</small></a>
+      </div>
+      <div class="hero-hud"><span>CHAOS CAFÉ / WORLD 001</span><b>LIVE 3D ENVIRONMENT</b><span id="progress">00%</span></div>
+      <div class="hero-foot"><span>FRESHLY BREWED UNCERTAINTY</span><span>MOVE YOUR POINTER TO LOOK AROUND</span></div>
+    </section>
+
+    <section class="scene-section walkthrough" id="walkthrough">
+      <div class="section-index">01 <i></i> TAKE A LOOK AROUND</div>
+      <div class="walk-copy">
+        <p class="eyebrow">YOUR TABLE IS WAITING</p>
+        <h2>A little corner<br>of <em>calm.</em></h2>
+        <p>Move through our warm little world. Timber, soft light, coffee and the occasional surprise from the machine behind the counter.</p>
+      </div>
+      <div class="world-label label-counter">THE BREW BAR / 01</div>
+      <div class="world-label label-seats">YOUR FAVOURITE CORNER / 02</div>
+    </section>
+
+    <section class="scene-section status-section" id="status">
+      <div class="section-index">02 <i></i> THE DAILY WILD CARD</div>
+      <div class="status-layout">
+        <div>
+          <p class="eyebrow">ESPRESSO UNIT / A</p>
+          <h2>How's the<br><em>machine?</em></h2>
+          <p class="status-intro">Our beans are dependable. Our espresso machine is a little more spontaneous. Check its current mood before you visit.</p>
+          <button class="status-button" id="refreshStatus">CHECK MACHINE AGAIN ↗</button>
+        </div>
+        <div class="status-card">
+          <div class="status-card-top"><span>LIVE MACHINE REPORT</span><i></i></div>
+          <div class="machine-illustration"><div class="machine"><div class="machine-top"></div><div class="machine-display"></div><div class="machine-spout"></div><div class="machine-cup"></div><div class="machine-foot"></div></div><span class="steam s1"></span><span class="steam s2"></span></div>
+          <span class="status-label">CURRENT STATUS</span>
+          <h3 id="machineState" class="machine-state">CHECKING<span>.</span></h3>
+          <p id="machineMessage">Asking the barista...</p>
+          <div class="checked-at"><span>LAST CHECKED</span><b id="checkedAt">—</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-section menu-section" id="menu">
+      <div class="section-index">03 <i></i> A FEW HOUSE FAVOURITES</div>
+      <div class="menu-copy">
+        <p class="eyebrow">MADE FRESH, SERVED WITH LOVE</p>
+        <h2>Stay for<br><em>another.</em></h2>
+        <p>From the first espresso to the last flaky crumb, there's always a reason to slow down.</p>
+        <div class="menu-items">
+          <div><span>01</span><b>Brown Sugar Latte</b><small>₹220</small></div>
+          <div><span>02</span><b>House Espresso</b><small>₹160</small></div>
+          <div><span>03</span><b>Butter Croissant</b><small>₹180</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-section final-section" id="visit">
+      <div class="section-index">04 <i></i> THE DOOR IS OPEN</div>
+      <p class="eyebrow">GOOD COFFEE IS BETTER TOGETHER</p>
+      <h2>See you<br><em>on the inside.</em></h2>
+      <p>12 Coffee Lane · Your City, India</p>
+      <a class="visit-link" href="mailto:hello@chaoscafe.example">SAY HELLO ↗</a>
+      <footer><a class="brand" href="#home">CHAOS<span>CAFÉ</span><i>®</i></a><span>© 2026 CHAOS CAFÉ</span><span>POWERED BY CAFFEINE & CONTAINERS</span></footer>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='walkthrough.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
